@@ -330,7 +330,7 @@ footer .f-datos{margin-top:22px;font-size:15px;line-height:1.7;opacity:.9}
 .reserva small{font-size:14.5px;margin-top:5px}
 .reserva .ala{position:absolute;z-index:-1;top:-34px;width:138px;height:auto;max-width:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .reserva .ala.i{right:calc(100% - 58px);transform-origin:96% 62%;transform:rotate(var(--g,0deg))}
-.reserva .ala.d{left:calc(100% - 58px);transform-origin:4% 62%;transform:scaleX(-1) rotate(var(--g,0deg));transform-origin:50% 62%}
+.reserva .ala.d{left:calc(100% - 58px);transform-origin:4% 62%;transform:rotate(calc(-1*var(--g,0deg)))}
 .reserva .aureola{position:absolute;left:50%;top:-34px;width:84px;height:auto;margin-left:-42px;animation:flota 3.6s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-5px)}}
 .reserva:hover .placa,.reserva:focus-visible .placa{background:var(--crema)}
@@ -583,7 +583,7 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   <div class="hoja">
     <h2 id="h-visita">Aquí estaré esperándote.</h2>
     <a class="reserva" href="https://pedacitodelcielo.es/reservar/web">
-      <img class="ala i" src="img/ala.webp" width="397" height="353" alt=""><img class="ala d" src="img/ala.webp" width="397" height="353" alt="">
+      <img class="ala i" src="img/ala.webp" width="397" height="353" alt=""><img class="ala d" src="img/ala-d.webp" width="397" height="353" alt="">
       <img class="aureola" src="img/aureola.webp" width="198" height="61" alt="">
       <span class="placa"><b>Reserva<br>tu mesa</b><small>por WhatsApp</small></span>
     </a>
