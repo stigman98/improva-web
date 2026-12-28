@@ -691,6 +691,9 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   col.querySelector("span").textContent=abierto?"Abierto":"Cerrado"; if(!abierto) col.classList.add("cerrado");
   document.querySelectorAll("#horario>div").forEach(r=>{if(r.dataset.d.split(",").includes(String(d)))r.classList.add("hoy")});
 
+  // ---------- Si vienen de Google Maps (?de=maps), el WhatsApp de reserva lo dice
+  if(/[?&]de=maps(&|$)/.test(location.search))document.querySelectorAll('a[href$="/reservar/web"]').forEach(x=>{x.href=x.href.replace(/web$/,"google")});
+
   // ---------- Saltar la entrada
   const cielo=document.querySelector(".cielo");
   document.getElementById("saltar").addEventListener("click",()=>{cielo.querySelectorAll("*").forEach(el=>{el.getAnimations&&el.getAnimations().forEach(a=>{if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.finish()})})});
