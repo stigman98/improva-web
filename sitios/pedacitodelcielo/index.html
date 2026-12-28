@@ -322,6 +322,29 @@ footer .f-datos{margin-top:22px;font-size:15px;line-height:1.7;opacity:.9}
   html{scroll-behavior:auto}
 }
 
+/* Botón de reserva: el arco de la marca con las alas y la aureola del querubín */
+.reserva{position:relative;display:block;width:216px;margin:104px auto 0;color:var(--tinta);text-decoration:none;text-align:center;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.reserva .placa{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;padding:30px 16px 14px;background:var(--oro);border-radius:108px 108px 0 0/92px 92px 0 0;transition:background .25s}
+.reserva .placa::before{content:"";position:absolute;inset:6px 6px 6px;border:1px solid var(--oro-osc);border-radius:102px 102px 0 0/86px 86px 0 0;pointer-events:none}
+.reserva b{font-weight:800;font-size:23px;line-height:1.05;letter-spacing:-.01em}
+.reserva small{font-size:14.5px;margin-top:5px}
+.reserva .ala{position:absolute;z-index:-1;top:-34px;width:138px;height:auto;max-width:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.reserva .ala.i{right:calc(100% - 58px);transform-origin:96% 62%;transform:rotate(var(--g,0deg))}
+.reserva .ala.d{left:calc(100% - 58px);transform-origin:4% 62%;transform:rotate(calc(-1*var(--g,0deg)))}
+.reserva .aureola{position:absolute;left:50%;top:-34px;width:84px;height:auto;margin-left:-42px;animation:flota 3.6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-5px)}}
+.reserva:hover .placa,.reserva:focus-visible .placa{background:var(--crema)}
+.reserva:hover,.reserva:focus-visible{--g:9deg}
+.reserva:active{--g:-7deg}
+@media (prefers-reduced-motion:reduce){.reserva .aureola{animation:none}.reserva .ala{transition:none}}
+@media (min-width:900px){.reserva{width:250px;margin-top:120px}.reserva .placa{min-height:126px}.reserva b{font-size:27px}.reserva .ala{width:176px;top:-48px}.reserva .aureola{width:96px;margin-left:-48px;top:-38px}}
+.barra-fija{grid-template-columns:1fr 1.15fr 1fr;align-items:end}
+.barra-fija a{font-size:15px}
+.barra-fija .b1{background:var(--tinta);color:var(--crema)}
+.barra-fija .br{position:relative;background:var(--oro);color:var(--tinta);min-height:78px;font-weight:800;font-size:16.5px}
+.barra-fija .br small{font-weight:400}
+@media (min-width:1100px){.visita .reserva{margin:-150px 11% 40px auto}}
+
 /* Carta digital: /carta y las pegatinas NFC «Mira la carta» abren solo la carta */
 .solo-carta{display:none}
 .modo-carta .cielo,.modo-carta .cielo-pasa,.modo-carta main>*:not(.carta):not(.solo-carta),.modo-carta .barra-fija{display:none}
@@ -559,6 +582,11 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
 <section class="visita" id="visitanos" aria-labelledby="h-visita">
   <div class="hoja">
     <h2 id="h-visita">Aquí estaré esperándote.</h2>
+    <a class="reserva" href="https://pedacitodelcielo.es/reservar/web">
+      <img class="ala i" src="img/ala.webp" width="397" height="353" alt=""><img class="ala d" src="img/ala-d.webp" width="397" height="353" alt="">
+      <img class="aureola" src="img/aureola.webp" width="198" height="61" alt="">
+      <span class="placa"><b>Reserva<br>tu mesa</b><small>por WhatsApp</small></span>
+    </a>
     <div class="visita-grid">
       <div>
         <address class="direccion"><strong>Dónde estamos</strong>Avenida de Antonio López, 3<br>La Tenería · 28320 Pinto (Madrid)</address>
@@ -638,8 +666,9 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
 </footer>
 
 <nav class="barra-fija" id="barra" aria-label="Acciones rápidas">
-  <a class="b1" href="#carta">Ver la carta<small>Con fotos y precios</small></a>
-  <a class="b2" href="https://www.google.com/maps/search/?api=1&amp;query=Pedacito+del+Cielo+Avenida+de+Antonio+L%C3%B3pez+3+Pinto" id="b-ir">Cómo llegar<small id="b-estado">Av. de Antonio López, 3</small></a>
+  <a class="b1" href="#carta">La carta<small>Con fotos</small></a>
+  <a class="br" href="https://pedacitodelcielo.es/reservar/web">Reservar<small>por WhatsApp</small></a>
+  <a class="b2" href="https://www.google.com/maps/search/?api=1&amp;query=Pedacito+del+Cielo+Avenida+de+Antonio+L%C3%B3pez+3+Pinto" id="b-ir">Cómo llegar<small id="b-estado">Ver en el mapa</small></a>
 </nav>
 
 <script>
@@ -657,10 +686,13 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   if(abierto){txt=`<i></i><b>Abierto ahora</b> · hasta las ${hoy[1]}:00`;}
   else{for(let k=0;k<8;k++){const dd=(d+k)%7;if(H[dd]&&(k>0||h<H[dd][0])){txt=`<i></i>Abrimos ${k===0?"hoy":k===1?"mañana":dias[dd]} a las ${H[dd][0]}:00`;break;}}}
   document.getElementById("estado").innerHTML=txt;
-  document.getElementById("b-estado").textContent=abierto?`Abierto hasta las ${hoy[1]}:00`:"Av. de Antonio López, 3";
+  document.getElementById("b-estado").textContent=abierto?`Hasta las ${hoy[1]}:00`:"Ver en el mapa";
   const col=document.getElementById("colgante");
   col.querySelector("span").textContent=abierto?"Abierto":"Cerrado"; if(!abierto) col.classList.add("cerrado");
   document.querySelectorAll("#horario>div").forEach(r=>{if(r.dataset.d.split(",").includes(String(d)))r.classList.add("hoy")});
+
+  // ---------- Si vienen de Google Maps (?de=maps), el WhatsApp de reserva lo dice
+  if(/[?&]de=maps(&|$)/.test(location.search))document.querySelectorAll('a[href$="/reservar/web"]').forEach(x=>{x.href=x.href.replace(/web$/,"google")});
 
   // ---------- Saltar la entrada
   const cielo=document.querySelector(".cielo");
