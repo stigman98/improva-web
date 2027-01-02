@@ -1,5 +1,3 @@
-/* Tienda CuidaT. Sale del propio local: el toldo dorado, el rótulo en mayúsculas de serifa,
-   el trazo dorado del logo y las listas de precios de una botica. Esquinas rectas, sin sombras. */
 @font-face{font-family:"Cormorant Garamond";src:url(fuentes/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(fuentes/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
 @font-face{font-family:"Jost";src:url(fuentes/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -27,20 +25,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .demo{background:var(--tinta);color:var(--papel);font-size:13px;padding:7px 16px;text-align:left}
 .demo::before{content:"Prueba ·";font-weight:600;margin-right:6px;color:var(--toldo)}
 
-/* barra con el toldo */
 .top{position:sticky;top:0;z-index:30;background:var(--papel);border-bottom:4px solid #F4B21C}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
 .top .logo img{height:34px;width:auto;display:block}
 .top .volver{font-size:15px;font-weight:600;color:var(--papel);background:var(--tinta);padding:9px 14px;text-decoration:none}
 .top .volver:hover{background:var(--hoja)}
 
-/* el toldo de la fachada: faldón con pliegues y remate ondulado; baja al cargar */
 .toldo{position:relative;z-index:25;height:clamp(40px,6vw,64px);margin-top:-1px;transform-origin:top;animation:baja .9s cubic-bezier(.3,1.3,.5,1) .15s both}
 .toldo svg{display:block;width:100%;height:100%}
 @keyframes baja{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.toldo{animation:none}}
 
-/* cabecera */
 .cabecera{padding:40px 16px 28px;display:grid;grid-template-columns:1fr;gap:6px}
 .rotulo{margin:0;font:600 clamp(48px,11vw,128px)/.82 var(--serif);text-transform:uppercase;letter-spacing:-.01em;color:var(--tinta)}
 .cabecera h1{font-size:clamp(26px,3.6vw,40px);font-style:italic;max-width:22ch;margin-top:10px}
@@ -49,7 +44,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .intro{color:var(--tinta-2);max-width:58ch;margin:14px 0 0;font-size:16.5px}
 @media(min-width:860px){.cabecera{grid-template-columns:1.4fr 1fr;align-items:end;column-gap:48px}.cabecera .rotulo{grid-column:1/-1}.cabecera .intro{margin:0 0 6px;padding-left:20px;border-left:1px solid var(--filete)}}
 
-/* buscador e índice */
 .filtros{position:sticky;top:61px;z-index:20;background:var(--papel);border-top:1px solid var(--tinta);border-bottom:1px solid var(--filete)}
 .buscar{display:flex;gap:14px;align-items:center;padding-top:10px}
 .buscar input{flex:1;min-width:0;font:400 17px var(--sans);padding:8px 0;border:0;border-bottom:1.5px solid var(--tinta);border-radius:0;background:transparent}
@@ -65,7 +59,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .chip[aria-pressed="true"]{text-decoration-color:var(--oro);text-decoration-thickness:3px;font-weight:600}
 .resumen{font-size:13.5px;color:var(--tinta-2);margin:18px 0 0}
 
-/* catálogo como lista de precios de botica */
 .letra{display:grid;grid-template-columns:72px 1fr;border-top:1px solid var(--tinta);margin-top:22px}
 .letra h2{font:italic 600 64px/.9 var(--serif);padding-top:8px;color:var(--oro-texto)}
 .arts{list-style:none;margin:0;padding:0}
@@ -90,7 +83,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .mas-btn{border:0;background:none;font:600 17px var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:0}
 .vacio{padding:36px 0;color:var(--tinta-2);max-width:52ch}
 
-/* botones rectos */
 .btn{display:flex;align-items:center;justify-content:center;font:600 15px var(--sans);text-decoration:none;padding:14px 18px;border:1.5px solid var(--tinta);border-radius:0;cursor:pointer;width:100%}
 .btn-dark{background:var(--tinta);color:var(--papel)}
 .btn-dark:hover{background:#000}
@@ -99,12 +91,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 .btn[hidden]{display:none}
 
-/* acceso al pedido: una etiqueta colgada del borde */
 .cesta-btn{position:fixed;right:0;bottom:22px;z-index:40;display:flex;align-items:center;gap:12px;background:var(--toldo);color:var(--tinta);border:0;border-radius:0;padding:14px 18px 14px 26px;font-weight:600;cursor:pointer;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
 .cesta-btn .num{font:600 22px var(--serif)}
 .cesta-btn[hidden]{display:none}
 
-/* nota de pedido */
 .velo{position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#FFFDF8;z-index:60;display:flex;flex-direction:column;border-left:1px solid var(--tinta)}
 .panel::before{content:"";position:absolute;left:-7px;top:0;bottom:0;width:7px;background:radial-gradient(circle at 0 6px,transparent 3.5px,#FFFDF8 4px) 0 0/7px 12px repeat-y}
@@ -134,20 +124,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;margin:0}
 .modo input{margin-top:4px;accent-color:var(--tinta)}
 .modo label:has(input:checked){background:var(--toldo)}
 
-/* aviso */
 .dialogo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(30,27,22,.5);padding:16px}
 .dialogo[hidden]{display:none}
 .dialogo .caja{background:#FFFDF8;max-width:420px;padding:24px;border-top:10px solid var(--toldo)}
 .dialogo h2{font-size:32px;margin-bottom:8px}
 .dialogo p{color:var(--tinta-2);margin:0 0 16px}
 
-/* pie */
 .pie-web{border-top:1px solid var(--tinta);padding:28px 0 110px;font-size:13.5px;color:var(--tinta-2)}
 .pie-web nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
 .pie-web nav a{color:var(--tinta)}
 .pie-web p{margin:6px 0;max-width:80ch}
 
-/* páginas legales */
 .legal{max-width:720px;margin:0 auto;padding:36px 16px 80px}
 .legal h1{font-size:clamp(40px,7vw,64px);margin-bottom:8px}
 .legal h2{font-size:28px;margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--tinta)}

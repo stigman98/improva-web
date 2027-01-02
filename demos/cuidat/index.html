@@ -10,10 +10,6 @@
 <link rel="preload" href="../cuidat-tienda/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../cuidat-tienda/fuentes/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* CuidaT · web de presentación.
-   Formas sacadas del local y de la botica: el arco de las vitrinas antiguas, el círculo del sol
-   (el amarillo del toldo) y la hoja del logo, que da forma a los botones: dos esquinas
-   redondas en diagonal. Las piezas se superponen como fotos sobre una mesa. */
 @font-face{font-family:"Cormorant Garamond";src:url(../cuidat-tienda/fuentes/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(../cuidat-tienda/fuentes/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
 @font-face{font-family:"Jost";src:url(../cuidat-tienda/fuentes/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -48,7 +44,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 .boton.oscuro:hover{background:var(--hoja)}
 .enlace{font-weight:600;font-size:17px}
 
-/* ── cabecera ── */
 .cab{position:sticky;top:0;z-index:40;background:rgba(255,248,234,.94);backdrop-filter:blur(6px)}
 .cab .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
 .cab .logo img{height:44px;width:auto}
@@ -66,7 +61,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   .menu .wa{margin:8px 18px 6px;text-align:center}
 }
 
-/* ── portada ── */
 .portada .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(70px,8vw,110px)}
 .escena-foto{position:relative;margin:0;padding:6% 0 0 8%}
 .escena-foto::before{content:"";position:absolute;right:-12%;top:0;width:78%;aspect-ratio:1;border-radius:50%;background:var(--sol);z-index:-1}
@@ -102,7 +96,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   .datos{flex-direction:column;gap:6px}
 }
 
-/* ── cinta cruzada ── */
 .cinta{position:relative;z-index:3;background:var(--hoja);color:var(--sol-claro);overflow:hidden;white-space:nowrap;transform:rotate(-2.4deg);margin:-34px -4vw 0;width:108vw}
 .cinta .pista{display:inline-flex;animation:corre 46s linear infinite;padding-block:15px}
 .cinta span{font:600 italic clamp(22px,2.6vw,30px)/1 var(--serif);padding-inline:18px;display:inline-flex;align-items:center;gap:30px}
@@ -110,12 +103,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 @keyframes corre{to{transform:translateX(-50%)}}
 .cinta:hover .pista{animation-play-state:paused}
 
-/* ── secciones ── */
 .sec{padding-block:clamp(72px,9vw,120px)}
 .sec h2{font-size:clamp(52px,7.6vw,104px);margin-bottom:14px}
 .intro{max-width:46ch;color:var(--tinta-2);margin:0 0 40px;font-size:19px}
 
-/* lo que hay dentro: fotos en arco y en círculo, sobre un disco de color */
 .zonas{display:grid;gap:clamp(76px,10vw,140px);margin-top:20px}
 .zona{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);align-items:center}
 .zona:nth-child(even) .collage{order:2}
@@ -147,7 +138,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 }
 .aviso{font-size:14px;color:var(--tinta-2);margin-top:clamp(56px,7vw,90px);max-width:62ch}
 
-/* reservar: un gran arco amarillo */
 .reservar{background:var(--sol);border-radius:clamp(120px,30vw,420px) clamp(120px,30vw,420px) 0 0;padding-top:clamp(110px,13vw,170px)}
 .reservar .wrap{text-align:center;max-width:860px}
 .reservar .susurro{justify-content:center;color:var(--tinta)}
@@ -162,7 +152,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 .llamar{margin:22px 0 0;font-size:17px}
 @media(max-width:700px){.opciones{grid-template-columns:1fr}}
 
-/* ven a vernos */
 .visita{background:var(--sol);padding-top:clamp(40px,5vw,70px)}
 .visita-caja{background:var(--papel);border-radius:0 clamp(60px,10vw,140px) 0 clamp(60px,10vw,140px);padding:clamp(36px,5vw,70px) clamp(24px,5vw,72px)}
 .tres{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(28px,4vw,60px)}
@@ -178,7 +167,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 .tres p{margin:0 0 14px}
 @media(max-width:880px){.tres{grid-template-columns:1fr}.tabla td{font-size:15px;padding-inline:6px}}
 
-/* reseñas: citas sueltas sobre hojas */
 .nota-google{display:flex;align-items:center;gap:18px;margin:0 0 40px}
 .nota-google b{display:grid;place-items:center;width:clamp(116px,12vw,150px);aspect-ratio:1;border-radius:50%;background:var(--hoja);color:#fff;font:600 clamp(48px,5vw,64px)/1 var(--serif)}
 .nota-google span{font-size:17px;color:var(--tinta-2);max-width:20ch}
@@ -196,7 +184,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   .resena,.resena:nth-child(2),.resena:nth-child(3){flex:0 0 84%;scroll-snap-align:start;margin-top:0}
 }
 
-/* quiénes somos */
 .hueco{position:relative;display:grid;place-items:center;text-align:center;background:var(--crema);color:var(--tinta);padding:24px;outline:2px dashed var(--tinta);outline-offset:-12px}
 .hueco b{display:block;font:600 italic clamp(25px,2.8vw,34px)/1.05 var(--serif)}
 .hueco small{display:block;font-size:14px;color:var(--tinta-2);margin-top:6px}
@@ -216,7 +203,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   .persona{grid-template-columns:120px 1fr}
 }
 
-/* recorrido por el local */
 .rec-tit{padding-block:clamp(64px,8vw,104px) 30px}
 .rec-tit h2{font-size:clamp(46px,6.6vw,88px)}
 .recorrido{position:relative;height:720svh;background:#14110d}
@@ -238,7 +224,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   .capitulo.on{transform:translateY(-50%)}
 }
 
-/* pie */
 .pie{background:var(--tinta);color:var(--papel);padding-block:56px 30px;border-radius:clamp(60px,10vw,140px) 0 0 0}
 .pie .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
 .pie p{margin:0 0 6px;font-size:15px;color:rgba(255,248,234,.82)}
@@ -246,7 +231,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 .pie .firma{grid-column:1/-1;border-top:1px solid rgba(255,248,234,.18);padding-top:16px;font-size:13px;color:rgba(255,248,234,.6)}
 @media(max-width:760px){.pie .wrap{grid-template-columns:1fr}}
 
-/* barra de acciones fija en el móvil */
 .movil{display:none}
 @media(max-width:880px){
   .movil{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--tinta);border-radius:0 24px 0 24px;overflow:hidden}
@@ -485,19 +469,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
 
 <script>
 (function(){
-  // las segundas fotos «caen» sobre la primera al llegar a cada zona
   document.documentElement.classList.add('js');
   const zonas=document.querySelectorAll('.zona');
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.35});
     zonas.forEach(z=>io.observe(z));
   } else zonas.forEach(z=>z.classList.add('vista'));
-  // menú del móvil
   const ab=document.getElementById('abrir'), mn=document.getElementById('menu');
   ab.addEventListener('click',()=>{const on=mn.classList.toggle('on');ab.setAttribute('aria-expanded',on);ab.textContent=on?'Cerrar':'Menú'});
   mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('on');ab.setAttribute('aria-expanded','false');ab.textContent='Menú'}});
 
-  // horario en vivo
   const H={1:[[570,810],[1035,1230]],2:[[570,810],[1035,1230]],3:[[570,810],[1035,1230]],4:[[570,810],[1035,1230]],5:[[570,810],[1035,1230]],6:[[570,810]],0:[]};
   const hhmm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
   function estado(){
@@ -519,7 +500,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
   }
   estado();setInterval(estado,60000);
 
-  // recorrido: el vídeo avanza con el scroll
   const N=193, STARTS=[0,75,108,118,133];
   const frames=new Array(N); let loaded=0, started=false;
   const cv=document.getElementById('lienzo'), ctx=cv.getContext('2d');
@@ -549,7 +529,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:0;text-
     let ch=0;STARTS.forEach((s,k)=>{if(want>=s)ch=k});dots.forEach((d,k)=>d.classList.toggle('on',k===ch));
     if(!raf)raf=requestAnimationFrame(draw);
   }
-  // carga los fotogramas solo cuando el recorrido está cerca, para que la portada abra rápido
   const order=[0,...STARTS.slice(1)];for(let i=1;i<N;i++)if(!order.includes(i))order.push(i);
   let q=0;
   function next(){if(q>=order.length)return;const i=order[q++];const im=new Image();im.decoding='async';

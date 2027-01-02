@@ -36,13 +36,11 @@ a{color:inherit}
 .lk:hover,.lk:focus-visible{background-size:100% 3px}
 :focus-visible{outline:2px solid var(--oro-osc);outline-offset:3px}
 
-/* Botón con remate de arco, como las hornacinas de la barra */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px 12px;background:var(--oro);color:var(--tinta);font-weight:600;text-decoration:none;border-radius:26px 26px 0 0;transition:background .2s,color .2s}
 .btn:hover{background:var(--crema)}
 .btn.osc{background:var(--tinta);color:var(--crema)}
 .btn.osc:hover{background:var(--verde-osc)}
 
-/* =============== ENTRADA · ROMPIMIENTO DE GLORIA =============== */
 .cielo{--w:min(74vw,34svh,440px);--top:max(7svh,52px);--fx:24%;position:relative;height:100svh;min-height:640px;background:var(--verde);overflow:hidden;color:var(--crema);isolation:isolate}
 .ventana{position:absolute;left:50%;top:max(7svh,52px);width:var(--w);height:calc(var(--w)*1.42);transform:translateX(-50%);z-index:1}
 .ventana .cielito{position:absolute;inset:0;border-radius:calc(var(--w)/2) calc(var(--w)/2) 0 0;background:var(--oro);overflow:hidden;clip-path:inset(100% 0 0 0 round calc(var(--w)/2) calc(var(--w)/2) 0 0);animation:amanece 2.2s cubic-bezier(.6,.05,.25,1) .7s forwards}
@@ -86,7 +84,6 @@ a{color:inherit}
 @keyframes funde{from{opacity:0}to{opacity:1}}
 .saltar{position:absolute;right:14px;top:12px;z-index:5;font-size:13px;color:var(--crema);background:none;border:0;opacity:.75;cursor:pointer;padding:8px;animation:aparece .3s ease 4.6s reverse forwards}
 
-/* =============== NUBECITAS QUE PASAN =============== */
 .cielo-pasa{position:relative;background:var(--verde);overflow:hidden;padding:10px 0 18px;margin-top:-1px}
 .carril{overflow:hidden}
 .carril .pista{display:flex;width:max-content;animation:viento 70s linear infinite;will-change:transform}
@@ -100,14 +97,12 @@ a{color:inherit}
 @keyframes viento{to{transform:translateX(-50%)}}
 @keyframes mece{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 
-/* =============== SECCIONES =============== */
 .hoja{padding:84px 22px 92px;max-width:1160px;margin:0 auto;position:relative}
 h2{font-family:var(--serif);font-weight:800;font-size:clamp(40px,11vw,84px);line-height:1;letter-spacing:-.025em}
 h2 em{font-style:italic}
 .lead{font-size:clamp(19px,5vw,22px);line-height:1.45;margin-top:22px;max-width:30ch}
 .nota-margen{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.35;max-width:26ch;padding-top:10px;border-top:1px solid currentColor;margin-top:26px}
 
-/* Respiro */
 .respiro .hoja{display:grid;gap:44px}
 .collage{position:relative;height:clamp(460px,128vw,640px)}
 .arco-foto{position:absolute;overflow:hidden;border-radius:999px 999px 0 0;background:var(--nicho)}
@@ -123,7 +118,6 @@ h2 em{font-style:italic}
   .collage{height:680px}
 }
 
-/* Mediodía */
 .mediodia{background:var(--verde-osc);color:var(--crema);overflow:hidden;position:relative}
 .mediodia .hoja{padding-top:96px}
 .mediodia h2{max-width:11ch}
@@ -162,7 +156,6 @@ h2 em{font-style:italic}
   .mediodia .izq-m{grid-row:1/3}
 }
 
-/* Carta */
 .carta .hoja{padding-top:92px}
 .carta-cab{display:grid;gap:18px}
 .consejo{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;border-left:2px solid var(--oro-osc);padding-left:14px;max-width:34ch}
@@ -229,7 +222,6 @@ h2 em{font-style:italic}
 .plato.visto{opacity:1;transform:none}
 .sin-js .plato{opacity:1;transform:none}
 
-/* Visítanos */
 .visita{background:var(--verde);color:var(--crema);overflow:hidden}
 .visita .hoja{padding-bottom:40px}
 .visita h2{color:var(--oro);max-width:10ch}
@@ -243,7 +235,6 @@ h2 em{font-style:italic}
 .mapa .pista{position:absolute;right:12px;bottom:12px;background:var(--tinta);color:var(--crema);font-size:14px;font-weight:600;padding:8px 12px}
 .mapa:hover .pista{background:var(--oro);color:var(--tinta)}
 .como{margin-top:18px;font-size:17px;line-height:1.5}
-/* Cartel del horario */
 .cartel-zona{display:flex;flex-direction:column;align-items:center}
 .barra-laton{width:min(70%,300px);height:6px;background:var(--oro);position:relative}
 .barra-laton::before,.barra-laton::after{content:"";position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--oro)}
@@ -279,7 +270,6 @@ h2 em{font-style:italic}
   .visita-grid{grid-template-columns:1.05fr .95fr;align-items:start;gap:72px}
 }
 
-/* Preguntas */
 .preguntas h2{font-size:clamp(40px,10vw,72px)}
 .faq{margin-top:34px;border-top:1px solid var(--tinta)}
 .faq details{border-bottom:1px solid var(--tinta)}
@@ -292,7 +282,6 @@ h2 em{font-style:italic}
 .faq details p{padding:0 0 20px;max-width:60ch;font-size:17px}
 @media (min-width:900px){.preguntas .hoja{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}.faq{margin-top:8px}}
 
-/* Pie */
 footer{background:var(--tinta);color:var(--crema);padding:56px 22px 120px;text-align:center}
 footer .f-firma{width:220px;margin:0 auto 16px;color:var(--oro)}
 footer .lema{font-family:var(--serif);font-style:italic;font-size:21px}
@@ -303,7 +292,6 @@ footer .f-autor small{font-size:13px;opacity:.8}
 footer .f-autor:hover img,footer .f-autor:focus-visible img{transform:translateY(-3px)}
 footer .f-autor:hover small,footer .f-autor:focus-visible small{text-decoration:underline;text-underline-offset:3px;opacity:1}
 
-/* Barra fija (móvil) */
 .barra-fija{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px;transform:translateY(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .barra-fija.si{transform:none}
 .barra-fija a{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;text-decoration:none;font-weight:600;font-size:16px;padding:16px 6px calc(8px + env(safe-area-inset-bottom));border-radius:50% 50% 0 0/34px 34px 0 0;border:1px solid var(--tinta);border-bottom:0}
@@ -312,7 +300,6 @@ footer .f-autor:hover small,footer .f-autor:focus-visible small{text-decoration:
 .barra-fija .b2{background:var(--tinta);color:var(--crema)}
 @media (min-width:900px){.barra-fija{left:auto;right:24px;grid-template-columns:190px 190px;gap:8px;padding:0}.barra-fija a{min-height:74px;padding:18px 18px 10px}footer{padding-bottom:56px}}
 
-/* Movimiento reducido: la entrada aparece con fundidos, sin desplazamientos ni balanceos */
 @media (prefers-reduced-motion:reduce){
   .nube img,.banco img,.querubin img,.ventana .cielito,.titulo h1{animation:funde 1.4s ease .2s both!important}
   .nube.der img{transform:translateX(var(--fx)) translateY(30svh)}
@@ -331,7 +318,6 @@ footer .f-autor:hover small,footer .f-autor:focus-visible small{text-decoration:
   html{scroll-behavior:auto}
 }
 
-/* Botón de reserva: el arco de la marca con las alas y la aureola del querubín */
 .reserva{position:relative;display:block;width:216px;margin:104px auto 0;color:var(--tinta);text-decoration:none;text-align:center;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .reserva .placa{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;padding:30px 16px 14px;background:var(--oro);border-radius:108px 108px 0 0/92px 92px 0 0;transition:background .25s}
 .reserva .placa::before{content:"";position:absolute;inset:6px 6px 6px;border:1px solid var(--oro-osc);border-radius:102px 102px 0 0/86px 86px 0 0;pointer-events:none}
@@ -354,7 +340,6 @@ footer .f-autor:hover small,footer .f-autor:focus-visible small{text-decoration:
 .barra-fija .br small{font-weight:400}
 @media (min-width:1100px){.visita .reserva{margin:-150px 11% 40px auto}}
 
-/* Carta digital: /carta y las pegatinas NFC «Mira la carta» abren solo la carta */
 .solo-carta{display:none}
 .modo-carta .cielo,.modo-carta .cielo-pasa,.modo-carta main>*:not(.carta):not(.solo-carta),.modo-carta .barra-fija{display:none}
 .modo-carta .solo-carta{display:block}
@@ -689,9 +674,7 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
 
 <script>
 (function(){
-  // ---------- Abierto o cerrado, en hora de Madrid
   const H={0:[[10,21]],3:[[9,21]],4:[[9,21]],5:[[9,21]],6:[[10,22]]};
-  // Días especiales: tramos de apertura; [] es cerrado. Añadir aquí los festivos (y en specialOpeningHoursSpecification)
   const E={"2026-12-29":[[9,13.5],[16.5,21]],"2026-12-31":[[9,14]],"2027-01-01":[],"2027-01-06":[]};
   const dias=["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"];
   const hm=x=>Math.floor(x)+":"+String(Math.round(x%1*60)).padStart(2,"0");
@@ -714,14 +697,11 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   col.querySelector("span").textContent=abierto?"Abierto":"Cerrado"; if(!abierto) col.classList.add("cerrado");
   document.querySelectorAll("#horario>div").forEach(r=>{if(!E[clave(0)]&&r.dataset.d.split(",").includes(String(d)))r.classList.add("hoy")});
 
-  // ---------- Si vienen de Google Maps (?de=maps), el WhatsApp de reserva lo dice
   if(/[?&]de=maps(&|$)/.test(location.search))document.querySelectorAll('a[href$="/reservar/web"]').forEach(x=>{x.href=x.href.replace(/web$/,"google")});
 
-  // ---------- Saltar la entrada
   const cielo=document.querySelector(".cielo");
   document.getElementById("saltar").addEventListener("click",()=>{cielo.querySelectorAll("*").forEach(el=>{el.getAnimations&&el.getAnimations().forEach(a=>{if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.finish()})})});
 
-  // ---------- Al bajar, las nubes se apartan y el querubín sube
   const nI=document.querySelector(".nube.izq"),nD=document.querySelector(".nube.der"),q=document.querySelector(".querubin");
   const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let tick=false;
@@ -732,7 +712,6 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   }
   addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(mover)}},{passive:true});mover();
 
-  // ---------- Carta por capítulos: pestañas, flechas y deslizar
   const tabs=[...document.querySelectorAll(".indice a")];
   const ids=tabs.map(t=>t.dataset.c);
   const indice=document.querySelector(".indice");
@@ -744,7 +723,6 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
     tabs.forEach(t=>{const s=t.dataset.c===id;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1;
       const p=document.getElementById("c-"+t.dataset.c);p.hidden=!s;p.classList.remove("entra-sig","entra-ant");p.style.transform="";
       if(s){void p.offsetWidth;p.classList.add(i1>i0?"entra-sig":"entra-ant");t.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});}});
-    // si estabas más abajo, vuelve al principio del capítulo
     const top=document.querySelector(".paginas").getBoundingClientRect().top;
     if(top<0)scrollTo({top:scrollY+top-indice.offsetHeight-8,behavior:red?"auto":"smooth"});
     ver();
@@ -753,7 +731,6 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.preventDefault();abrir(t.dataset.c)});
     t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];abrir(n.dataset.c);n.focus();}})});
   document.querySelectorAll(".pasar a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();abrir(a.dataset.c)}));
-  // Deslizar con el dedo
   const pag=document.querySelector(".paginas");
   let x0=null,y0=0,dx=0,horiz=null;
   pag.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;horiz=null},{passive:true});
@@ -763,11 +740,9 @@ if(/\/carta\/?$/.test(location.pathname)||/[?&]nfc=carta(&|$)/.test(location.sea
   pag.addEventListener("touchend",()=>{const p=document.getElementById("c-"+actual);
     if(horiz&&Math.abs(dx)>60){mover2(dx<0?1:-1)}
     if(horiz){p.style.transition="transform .25s";p.style.transform="";setTimeout(()=>{p.style.transition="";p.style.willChange=""},260);}x0=null;horiz=null;});
-  // Deslizar con el panel táctil del portátil
   let acc=0,quieto=true;
   pag.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||!quieto)return;acc+=e.deltaX;
     if(Math.abs(acc)>120){mover2(acc>0?1:-1);acc=0;quieto=false;setTimeout(()=>{quieto=true;acc=0},800);}},{passive:true});
-  // Aparición escalonada de los platos
   let io=null;
   function ver(){document.querySelectorAll(".capitulo:not([hidden]) .plato:not(.visto)").forEach(p=>{io?io.observe(p):p.classList.add("visto")})}
   if("IntersectionObserver" in window){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});}

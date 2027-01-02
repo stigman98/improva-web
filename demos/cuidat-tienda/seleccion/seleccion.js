@@ -1,4 +1,3 @@
-/* Selección de productos para la tienda online de CuidaT. Guarda en el dispositivo y envía por Netlify Forms. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -6,7 +5,7 @@
   var CLAVE = "cuidat-seleccion-v1", PASO = 120;
   var datos = { productos: [], categorias: [] };
   var filtro = { q: "", cat: "", stock: false, marcados: false }, mostrados = PASO;
-  var estado = leer();               // {m: {codigo: 1}, n: [{n,p,nota}], quien: ""}
+  var estado = leer();
 
   function leer() {
     try { var e = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (e && e.m) return e; } catch (x) {}
@@ -21,7 +20,6 @@
     .then(function (d) {
       datos = d;
       d.productos.forEach(function (p) { p._b = sinAcentos(p.n); });
-      // primera vez: salen marcados los que tienen stock; ellas quitan lo que no quieran vender online
       if (estado.nuevo) { d.productos.forEach(function (p) { if (p.s > 0) estado.m[p.c] = 1; }); delete estado.nuevo; guardar(); }
       var nombres = {}; d.categorias.forEach(function (c) { nombres[c[0]] = c[1]; });
       $("chips").innerHTML = [["", "Todo"]].concat(d.categorias.filter(function (c) {
@@ -89,7 +87,6 @@
   $("marcar-vis").addEventListener("click", function () { enBloque(true); });
   $("desmarcar-vis").addEventListener("click", function () { enBloque(false); });
 
-  // productos que faltan
   $("form-nuevo").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, n = f.n.value.trim(); if (!n) return;
@@ -107,7 +104,6 @@
   });
   $("quien").addEventListener("input", function (e) { estado.quien = e.target.value; guardar(); });
 
-  // enviar
   function aviso(t, p) { $("dlg-t").textContent = t; $("dlg-p").textContent = p; $("dialogo").hidden = false; $("dlg-ok").focus(); }
   $("dlg-ok").addEventListener("click", function () { $("dialogo").hidden = true; });
   $("enviar").addEventListener("click", function () {
