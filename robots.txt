@@ -1,10 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /cuestionario/
-Disallow: /onboarding/
-Disallow: /demos/
-Disallow: /clientes/
 Disallow: /r/
-Disallow: /firma/
 
 Sitemap: https://improva.es/sitemap.xml
