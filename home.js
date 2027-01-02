@@ -58,7 +58,7 @@
   }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.querySelector("#reel video"); if (r) { r.removeAttribute("autoplay"); r.pause(); r.controls = true; } }
 
-  // foto de Ricardo: se pega como una pegatina al entrar en pantalla
+  // foto de Richi: se pega como una pegatina al entrar en pantalla
   var peg = document.querySelector(".foto-proc img");
   if (peg && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     peg.classList.add("espera");
@@ -96,7 +96,7 @@
     var r = REC[pre];
     $("res-t").textContent = r[0];
     $("res-p").textContent = r[1] + " " + TIE[tie] + " Para empezar, la Semilla Improva (290 €): vemos tu " + NEG[neg] + ", te doy un plan por escrito y hacemos la primera mejora.";
-    var texto = "Hola Ricardo, he hecho el diagnóstico en improva.es. Tengo un " + NEG[neg] + ". Me preocupa: " + form.querySelector('input[name="pre"]:checked').nextElementSibling.textContent.toLowerCase() + ". Me interesa la Semilla. Mi negocio es: ";
+    var texto = "Hola Richi, he hecho el diagnóstico en improva.es. Tengo un " + NEG[neg] + ". Me preocupa: " + form.querySelector('input[name="pre"]:checked').nextElementSibling.textContent.toLowerCase() + ". Me interesa la Semilla. Mi negocio es: ";
     $("res-wa").href = "https://wa.me/34614525458?text=" + encodeURIComponent(texto);
     var res = $("resultado"), primera = res.hidden;
     res.hidden = false;
