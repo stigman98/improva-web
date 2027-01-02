@@ -1,6 +1,8 @@
-# Static site: no build step, publish the repository root.
+# Static site: publish the repository root. The only build step adds the private
+# redirects (Netlify environment variable ENLACES_PRIVADOS), because this repo is public.
 [build]
   publish = "."
+  command = "printf '\\n%s\\n' \"$ENLACES_PRIVADOS\" >> _redirects"
 
 [[headers]]
   for = "/*"
