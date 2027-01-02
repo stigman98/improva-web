@@ -1,13 +1,11 @@
-/* Tienda CuidaT · catálogo, cesta y pago. Sin dependencias. */
 (function () {
   "use strict";
 
-  // ---- Ajustes de la tienda (los decide CuidaT) ----
   var AJUSTES = {
-    demo: true,                // true = no se cobra (versión de prueba)
+    demo: true,
     whatsapp: "34604815133",
-    envio: 4.95,               // € por pedido a península (EJEMPLO, pendiente de decidir)
-    gratisDesde: 50,           // € a partir de los que el envío es gratis (EJEMPLO)
+    envio: 4.95,
+    gratisDesde: 50,
     porPagina: 80,
     maxUnidades: 20
   };
@@ -27,13 +25,11 @@
   }
   function guardarCesta() { try { localStorage.setItem("cuidat-cesta", JSON.stringify(cesta)); } catch (e) {} }
 
-  // ---- Carga ----
   fetch("productos.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       datos = d;
       d.productos.forEach(function (p) { p._b = quitarAcentos(p.n); porCodigo[p.c] = p; });
-      // la cesta guardada solo conserva lo que sigue existiendo y con stock
       Object.keys(cesta).forEach(function (c) {
         var p = porCodigo[c];
         if (!p || p.s < 1) delete cesta[c]; else cesta[c] = Math.min(cesta[c], p.s, AJUSTES.maxUnidades);
@@ -48,7 +44,6 @@
   $("v-envio").textContent = "Te lo enviamos a península por " + euro.format(AJUSTES.envio) + " (gratis desde " + euro.format(AJUSTES.gratisDesde).replace(",00", "") + ") o lo recoges en Parla sin coste. Si dudas qué elegir, pregúntanos antes por WhatsApp.";
   $("txt-envio").textContent = euro.format(AJUSTES.envio) + " · gratis desde " + euro.format(AJUSTES.gratisDesde).replace(",00", "");
 
-  // ---- Catálogo ----
   function pintarChips() {
     var cont = $("chips"), cats = [["", "Todo"]].concat(datos.categorias.filter(function (c) {
       return datos.productos.some(function (p) { return p.k === c[0]; });
@@ -114,7 +109,6 @@
     guardarCesta(); pintarCesta(); pintar();
   });
 
-  // ---- Cesta ----
   function totales() {
     var sub = 0, uds = 0;
     Object.keys(cesta).forEach(function (c) { var p = porCodigo[c]; if (p) { sub += p.p * cesta[c]; uds += cesta[c]; } });
@@ -162,7 +156,6 @@
     guardarCesta(); pintarCesta(); pintar();
   });
 
-  // ---- Pagar ----
   function aviso(titulo, texto) {
     $("dlg-t").textContent = titulo; $("dlg-p").textContent = texto;
     $("dialogo").hidden = false; $("dlg-ok").focus();

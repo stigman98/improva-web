@@ -1,9 +1,7 @@
-/* Portada de Improva: menú, selector de negocio, antes/después, trabajos y diagnóstico. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  // menú móvil
   var hamb = $("hamb"), menu = $("menu");
   hamb.addEventListener("click", function () {
     var abierto = menu.classList.toggle("abierto");
@@ -13,12 +11,10 @@
   menu.addEventListener("click", function (e) {
     if (e.target.closest("a") && menu.classList.contains("abierto")) { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); hamb.textContent = "Menú"; }
   });
-  // el desplegable de servicios se cierra al hacer clic fuera
   document.addEventListener("click", function (e) {
     document.querySelectorAll(".menu details[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
   });
 
-  // selector por tipo de negocio (pestañas accesibles)
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   function elegir(t) {
     tabs.forEach(function (x) {
@@ -37,18 +33,15 @@
     });
   });
 
-  // antes y después
   var corte = $("corte"), comparar = $("comparar");
   function mover() { comparar.style.setProperty("--corte", corte.value + "%"); }
   corte.addEventListener("input", mover); mover();
 
-  // trabajos: flechas
   var pista = $("pista");
   function paso() { var a = pista.querySelector(".trabajo"); return a ? a.getBoundingClientRect().width + 16 : 300; }
   $("atras").addEventListener("click", function () { pista.scrollBy({ left: -paso(), behavior: "smooth" }); });
   $("sig").addEventListener("click", function () { pista.scrollBy({ left: paso(), behavior: "smooth" }); });
 
-  // vídeos de trabajos: se cargan y reproducen solo cuando se ven
   var vids = document.querySelectorAll("video[data-auto]");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (es) {
@@ -58,7 +51,6 @@
   }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.querySelector("#reel video"); if (r) { r.removeAttribute("autoplay"); r.pause(); r.controls = true; } }
 
-  // foto de Richi: se pega como una pegatina al entrar en pantalla
   var peg = document.querySelector(".foto-proc img");
   if (peg && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     peg.classList.add("espera");
@@ -68,7 +60,6 @@
     iop.observe(peg);
   }
 
-  // sonido opcional en los vídeos con audio: uno cada vez
   var botones = document.querySelectorAll(".sonido");
   botones.forEach(function (b) {
     var v = b.parentNode.querySelector("video");
@@ -80,7 +71,6 @@
     v.addEventListener("pause", function () { if (!v.muted) { v.muted = true; b.setAttribute("aria-pressed", "false"); b.textContent = "Escuchar"; } });
   });
 
-  // diagnóstico
   var NEG = { comercio: "comercio", hosteleria: "negocio de hostelería", cita: "negocio de estética o salud", empresa: "empresa" };
   var REC = {
     conocer: ["Empieza por Google", "Lo primero es que te encuentren: ficha de Google completa, fotos reales y las primeras reseñas. Con eso, la gente que busca lo que haces cerca te ve a ti."],
