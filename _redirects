@@ -1,3 +1,8 @@
+# El código de las funciones no se sirve como archivo
+/netlify/*  /404.html  404!
+/netlify.toml  /404.html  404!
+/README.md  /404.html  404!
+
 # Dominio de Pedacito del Cielo (alias de este proyecto en Netlify)
 https://www.pedacitodelcielo.es/*  https://pedacitodelcielo.es/:splat  301!
 http://www.pedacitodelcielo.es/*   https://pedacitodelcielo.es/:splat  301!
